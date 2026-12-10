@@ -97,7 +97,7 @@
 
 Мы на связи. Пишите прямо — отвечаем.
 
-* 📨 **Telegram:** [@narodnoe_samoderjavie](https://t.me/vechecodex)
+* 📨 **Telegram:** [@vechecodex](https://t.me/vechecodex)
 * 🟦 **ВКонтакте:** [vk.com/abkostikov](https://vk.com/abkostikov)
 * 🟧 **Одноклассники:** [ok.ru/abkostikov](https://ok.ru/abkostikov)
 * 📷 **Instagram:** [@abkostikov](https://www.instagram.com/abkostikov)
