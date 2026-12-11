@@ -489,6 +489,74 @@ header.masthead {
     border-bottom: 1px solid var(--line);
 }
 
+/* Основной контейнер баннера */
+.veche-dao-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: linear-gradient(135deg, #1a1b26 0%, #24283b 100%);
+  color: #a9b1d6;
+  text-decoration: none;
+  padding: 14px 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  border-bottom: 1px solid #414868;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1000; /* Чтобы баннер был поверх других элементов */
+}
+
+/* Эффект при наведении на весь баннер */
+.veche-dao-banner:hover {
+  background: linear-gradient(135deg, #24283b 0%, #2f3549 100%);
+  color: #c0caf5;
+  border-bottom-color: #7aa2f7;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Выделенный текст (название DAO) */
+.veche-dao-banner__highlight {
+  color: #7aa2f7; /* Светло-синий акцент в стиле Ethereum */
+  font-weight: 700;
+}
+
+/* Кнопка-призыв к действию */
+.veche-dao-banner__btn {
+  background: #7aa2f7;
+  color: #1a1b26;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Эффект при наведении на кнопку */
+.veche-dao-banner:hover .veche-dao-banner__btn {
+  background: #89b4fa;
+  transform: translateY(-1px);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 600px) {
+  .veche-dao-banner {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  
+  .veche-dao-banner__btn {
+    width: 100%;
+    text-align: center;
+    padding: 10px 16px;
+  }
+}
+/* Конец контейнера баннера */	
 </style>
 
 <script>
@@ -691,6 +759,13 @@ header.masthead {
 				<p>Мы не согласны. И мы предлагаем конструкцию, в которой можно не соглашаться — легально, открыто, навсегда.</p>
 			</section>
 
+<a href="https://alekseykostikov66.github.io/vechecodex-dao-eth/" class="veche-dao-banner" target="_blank" rel="noopener noreferrer">
+  <span class="veche-dao-banner__text">
+    🏛️ <span class="veche-dao-banner__highlight">VecheCodex DAO ETH</span> — Децентрализованная автономная организация. Перейдите в репозиторий DAO, чтобы узнать больше.
+  </span>
+  <span class="veche-dao-banner__btn">Открыть DAO →</span>
+</a>
+			
             <section id="hist" class="reveal">
                 <h2>01. Знакомая история</h2>
 
