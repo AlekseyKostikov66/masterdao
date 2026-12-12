@@ -114,7 +114,7 @@ h1{font-size:clamp(1.9rem,5.1vw,2.7rem);line-height:1.2;letter-spacing:-.014em;
     text-align:left;font-size:.97em;line-height:1.7}
 .tldr-title{font-family:var(--sans);font-size:.68em;font-weight:600;letter-spacing:.18em;
     text-transform:uppercase;color:var(--gold-deep);margin:0 0 .8rem}
-.tldr p{margin:0 0 .7rem;max-width:none}
+.tldr p { margin: 0 0 .7rem; max-width: none; text-align: left; }
 .tldr p:last-child{margin-bottom:0}
 
 .shell{display:grid;grid-template-columns:var(--rail) minmax(0,var(--page)) var(--rail);
@@ -649,7 +649,9 @@ header.masthead {
   text-decoration: none;
   color: var(--ink);
   transition: background-color .25s ease, border-color .3s ease;
-  /* Закрывающая печать — последний раздел */
+}
+
+/* Закрывающая печать — последний раздел */
 .vc-open--closing {
   margin-top: clamp(2.5rem, 4.5vw, 3.2rem);
 }
@@ -768,12 +770,9 @@ header.masthead {
     <symbol id="i-ok" viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="3.6"/><path d="M5.8 20.4a6.6 6.6 0 0 1 12.4 0"/>
     </symbol>
-	<!-- Добавьте этот блок внутрь вашего общего SVG-спрайта, рядом с другими иконками -->
-<symbol id="i-max" viewBox="0 0 720 720" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <!-- Удалите атрибуты width и height из оригинала, оставьте только viewBox и path -->
-    <!-- Пример того, как это должно выглядеть (замените path на ваш реальный): -->
-    <path d="M120 600 V150 L360 450 L600 150 V600 H480 V350 L360 500 L240 350 V600 Z" />
-</symbol>
+	<symbol id="i-max" viewBox="0 0 24 24">
+		<path d="M3.5 20 V4.5 L12 13 L20.5 4.5 V20 H17 V9.8 L12 14.6 L7 9.8 V20 Z"/>
+	</symbol>
     <symbol id="i-vk" viewBox="0 0 24 24">
         <path d="M4.2 8.6h2.4c.4 0 .6.2.7.5.5 1.9 1.5 3.6 2.6 4.4.3.2.5.1.5-.3V9.1c0-.3-.2-.5-.5-.5H8.6"/>
         <path d="M8.6 8.6v6.6c0 .3.2.5.5.5h1.6"/><path d="M12.6 8.6v7.1"/>
@@ -1621,19 +1620,23 @@ header.masthead {
             </section>
         </article>
     </main>
-</div>
 
+    <aside class="rail rail-right">
+        <p class="rail-title">Мы в сети</p>
+        <ul class="social-rail">
+            <li><a href="https://t.me/vechecodex" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-tg"/></svg><span class="net">Telegram</span></span><span class="handle">@vechecodex</span></a></li>
+            <li><a href="https://max.ru/join/kxXlOd5jgE78oWqadzZiS5ipriDld8ocqLP51OeBX5g" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-max"/></svg><span class="net">MAX</span></span><span class="handle">Присоединиться</span></a></li>
+            <li><a href="https://ok.ru/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-ok"/></svg><span class="net">Одноклассники</span></span><span class="handle">abkostikov</span></a></li>
+            <li><a href="https://vk.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-vk"/></svg><span class="net">ВКонтакте</span></span><span class="handle">abkostikov</span></a></li>
+            <li><a href="https://www.instagram.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-ig"/></svg><span class="net">Инстаграм</span></span><span class="handle">abkostikov</span></a></li>
+            <li><a href="https://x.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-x"/></svg><span class="net">Твиттер</span></span><span class="handle">abkostikov</span></a></li>
+            <li><a href="https://www.facebook.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-fb"/></svg><span class="net">Фейсбук</span></span><span class="handle">abkostikov</span></a></li>
+        </ul>
+        <p class="rail-note">Пишите прямо — отвечаем.</p>
+    </aside>
+</div>  <!-- /.shell — ОДИН закрывающий div -->
 <footer>
     <p><span class="sun-mark">☀</span> VecheCodex · Цифровое Народовластие · Манифест</p>
-    <ul class="social-footer">
-        <li><a href="https://t.me/vechecodex" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a></li>
-        <li><a href="https://max.ru/join/kxXlOd5jgE78oWqadzZiS5ipriDld8ocqLP51OeBX5g" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-max"/></svg>MAX</a></li>
-        <li><a href="https://ok.ru/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-ok"/></svg>ОК</a></li>
-        <li><a href="https://vk.com/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-vk"/></svg>ВК</a></li>
-        <li><a href="https://www.instagram.com/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-ig"/></svg>Инстаграм</a></li>
-        <li><a href="https://x.com/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-x"/></svg>Твиттер</a></li>
-        <li><a href="https://www.facebook.com/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-fb"/></svg>Фейсбук</a></li>
-    </ul>
     <div class="footer-block">
         <p>Документ описывает замысел, а не работающий продукт. Все параметры — предмет технической реализации, экономического моделирования и юридической проверки до запуска в основной сети.</p>
     </div>
