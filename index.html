@@ -489,15 +489,13 @@ header.masthead {
     border-bottom: 1px solid var(--line);
 }
 
-/* Основной контейнер баннера */
-.veche-h-banner {
-  display: flex;
-  align-items: center;
-  gap: 28px;
+/* Основной контейнер */
+.veche-stairs {
+  display: block;
   background: linear-gradient(135deg, #0f1117 0%, #1a1d2e 50%, #0f1117 100%);
   color: #e6edf3;
   text-decoration: none;
-  padding: 22px 32px;
+  padding: 32px 40px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   border-bottom: 1px solid #30363d;
   position: relative;
@@ -506,54 +504,61 @@ header.masthead {
 }
 
 /* Декоративное свечение */
-.veche-h-banner::before {
+.veche-stairs::before {
   content: "";
   position: absolute;
   top: 50%;
-  left: 30%;
-  width: 500px;
-  height: 180px;
+  left: 20%;
+  width: 600px;
+  height: 200px;
   background: radial-gradient(ellipse, rgba(122, 162, 247, 0.12) 0%, transparent 70%);
   transform: translateY(-50%);
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
 
-.veche-h-banner:hover {
+.veche-stairs:hover {
   border-bottom-color: #7aa2f7;
 }
 
-.veche-h-banner:hover::before {
+.veche-stairs:hover::before {
   opacity: 0.7;
 }
 
-/* Левая колонка */
-.veche-h-banner__left {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex-shrink: 0;
+/* Контейнер контента */
+.veche-stairs__content {
   position: relative;
   z-index: 1;
+  max-width: 1000px;
 }
 
-.veche-h-banner__eyebrow {
-  font-size: 11px;
+/* Базовый стиль для всех ступеней */
+.veche-stairs__step {
+  display: block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Ступенька 1 — название экосистемы */
+.veche-stairs__step.step-1 {
+  margin-left: 0;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 2.5px;
   text-transform: uppercase;
   color: #7aa2f7;
-  padding: 3px 12px;
+  padding: 4px 14px;
   border: 1px solid rgba(122, 162, 247, 0.3);
   border-radius: 999px;
   background: rgba(122, 162, 247, 0.08);
-  align-self: flex-start;
-  white-space: nowrap;
+  width: fit-content;
+  margin-bottom: 16px;
 }
 
-.veche-h-banner__slogan {
-  margin: 0;
-  font-size: 24px;
+/* Ступенька 2 — слоган */
+.veche-stairs__step.step-2 {
+  margin-left: 60px;
+  margin-bottom: 14px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: 0.3px;
@@ -563,65 +568,46 @@ header.masthead {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: shine 6s linear infinite;
-  white-space: nowrap;
 }
 
 @keyframes shine {
   to { background-position: 200% center; }
 }
 
-/* Вертикальный разделитель */
-.veche-h-banner__divider {
-  width: 1px;
-  align-self: stretch;
-  background: linear-gradient(to bottom, transparent, #30363d 30%, #7aa2f7 50%, #30363d 70%, transparent);
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-
-/* Правая колонка */
-.veche-h-banner__right {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-  position: relative;
-  z-index: 1;
-  flex: 1;
-}
-
-.veche-h-banner__formula {
-  margin: 0;
-  font-size: 14px;
+/* Ступенька 3 — формула */
+.veche-stairs__step.step-3 {
+  margin-left: 120px;
+  margin-bottom: 18px;
+  font-size: 15px;
   color: #a9b1d6;
   letter-spacing: 0.3px;
   font-weight: 500;
 }
 
-.veche-h-banner__formula .sep {
+.veche-stairs__step.step-3 .sep {
   display: inline-block;
-  margin: 0 6px;
+  margin: 0 8px;
   color: #7aa2f7;
   font-weight: 700;
 }
 
-.veche-h-banner__formula .accent {
+.veche-stairs__step.step-3 .accent {
   color: #7aa2f7;
   font-weight: 700;
 }
 
-/* Кнопка */
-.veche-h-banner__btn {
+/* Ступенька 4 — кнопка */
+.veche-stairs__step.step-4 {
+  margin-left: 180px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   background: linear-gradient(135deg, #7aa2f7 0%, #5d8bf0 100%);
   color: #0f1117;
-  padding: 10px 22px;
+  padding: 11px 24px;
   border-radius: 8px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.3px;
   box-shadow: 0 4px 14px rgba(122, 162, 247, 0.35),
               inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -629,61 +615,66 @@ header.masthead {
   white-space: nowrap;
 }
 
-.veche-h-banner:hover .veche-h-banner__btn {
-  transform: translateY(-2px);
+/* Эффекты при наведении */
+.veche-stairs:hover .veche-stairs__step {
+  transform: translateX(4px);
+}
+
+.veche-stairs:hover .veche-stairs__step.step-4 {
+  transform: translateX(8px);
   box-shadow: 0 6px 20px rgba(122, 162, 247, 0.5),
               inset 0 1px 0 rgba(255, 255, 255, 0.25);
   background: linear-gradient(135deg, #89b4fa 0%, #6d9bf5 100%);
 }
 
-.veche-h-banner__btn svg {
+.veche-stairs__step.step-4 svg {
   transition: transform 0.25s ease;
 }
 
-.veche-h-banner:hover .veche-h-banner__btn svg {
+.veche-stairs:hover .veche-stairs__step.step-4 svg {
   transform: translateX(4px);
 }
 
-/* Планшеты */
+/* Адаптивность — планшеты */
 @media (max-width: 900px) {
-  .veche-h-banner {
-    padding: 20px 24px;
-    gap: 20px;
+  .veche-stairs {
+    padding: 28px 32px;
   }
   
-  .veche-h-banner__slogan {
-    font-size: 20px;
+  .veche-stairs__step.step-2 {
+    margin-left: 40px;
+    font-size: 22px;
+  }
+  
+  .veche-stairs__step.step-3 {
+    margin-left: 80px;
+  }
+  
+  .veche-stairs__step.step-4 {
+    margin-left: 120px;
   }
 }
 
-/* Мобильные — перестроение в столбец */
-@media (max-width: 700px) {
-  .veche-h-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 20px;
+/* Адаптивность — мобильные */
+@media (max-width: 600px) {
+  .veche-stairs {
+    padding: 24px 20px;
   }
   
-  .veche-h-banner__divider {
-    width: 100%;
-    height: 1px;
-    align-self: auto;
-    background: linear-gradient(to right, transparent, #30363d 20%, #7aa2f7 50%, #30363d 80%, transparent);
-  }
-  
-  .veche-h-banner__slogan {
+  .veche-stairs__step.step-2 {
+    margin-left: 20px;
     font-size: 20px;
-    white-space: normal;
   }
   
-  .veche-h-banner__right {
-    width: 100%;
+  .veche-stairs__step.step-3 {
+    margin-left: 40px;
+    font-size: 14px;
   }
   
-  .veche-h-banner__btn {
-    width: 100%;
-    justify-content: center;
+  .veche-stairs__step.step-4 {
+    margin-left: 60px;
+    font-size: 13px;
+    padding: 10px 18px;
   }
 }
 /* Конец контейнера баннера */	
@@ -889,19 +880,16 @@ header.masthead {
 				<p>Мы не согласны. И мы предлагаем конструкцию, в которой можно не соглашаться — легально, открыто, навсегда.</p>
 			</section>
 
-<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="veche-h-banner" target="_blank" rel="noopener noreferrer">
-  <div class="veche-h-banner__left">
-    <span class="veche-h-banner__eyebrow">Экосистема VecheCodex.DAO.ETH</span>
-    <h2 class="veche-h-banner__slogan">Бескровная революция сознания</h2>
-  </div>
-  <div class="veche-h-banner__divider"></div>
-  <div class="veche-h-banner__right">
-    <p class="veche-h-banner__formula">
+<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="veche-stairs" target="_blank" rel="noopener noreferrer">
+  <div class="veche-stairs__content">
+    <span class="veche-stairs__step step-1">Экосистема VecheCodex.DAO.ETH</span>
+    <h2 class="veche-stairs__step step-2">Бескровная революция сознания</h2>
+    <p class="veche-stairs__step step-3">
       Один участник <span class="sep">·</span> 
       Один токен <span class="accent">Veche</span> <span class="sep">·</span> 
       Один голос управления
     </p>
-    <span class="veche-h-banner__btn">
+    <span class="veche-stairs__step step-4">
       Перейти в репозиторий DAO
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <line x1="5" y1="12" x2="19" y2="12"></line>
