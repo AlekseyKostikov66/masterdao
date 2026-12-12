@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Telegram-канал
+    url: https://t.me/vechecodex
+    about: Если не пользуетесь GitHub — пишите сюда
+  - name: Полный манифест (сайт)
+    url: https://alekseykostikov66.github.io/vechecodex-eth/
+    about: Прежде чем открыть Issue — прочитайте, пожалуйста
+  - name: Технический репозиторий (DAO)
+    url: https://github.com/alekseykostikov66/vechecodex-dao-eth
+    about: Контракты, тесты, юридическая папка — там
