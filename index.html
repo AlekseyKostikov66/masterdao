@@ -34,7 +34,7 @@
 <!-- <meta name="twitter:site" content="@ваш_аккаунт"> -->
 
 <!-- Иконка сайта (favicon) -->
-<link rel="icon" type="image/png" href="veche-logo.png">
+<link rel="icon" type="image/png" href="imgs/veche-logo.png">
 <style>
 :root {
     --paper:#fdfbf6; --paper-glow:#fff5e1;
@@ -102,7 +102,7 @@ header.masthead::before{content:"";position:absolute;inset:0;
 
 h1{font-size:clamp(1.9rem,5.1vw,2.7rem);line-height:1.2;letter-spacing:-.014em;
     font-weight:800;margin:0 0 1rem}
-.subtitle{font-style:italic;font-size:1.06em;color:var(--ink-soft);margin:0 auto;max-width:60ch}
+.subtitle{font-style:italic;font-size:1.2em;text-align:center;color:var(--ink-soft);margin:0 auto;max-width:60ch}
 .motto{display:inline-block;margin:clamp(1.7rem,4vw,2.3rem) auto 0;padding:.6rem 1.4rem;
     border:1px solid var(--gold-line);border-radius:999px;background:var(--gold-soft);
     font-family:var(--sans);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;
@@ -189,15 +189,46 @@ article ol li::marker{color:var(--gold);font-family:var(--sans);font-size:.85em;
 article ul{padding-left:1.4rem;margin:1.5rem 0;max-width:var(--measure)}
 article ul li{margin-bottom:.72rem;padding-left:.25rem}
 article ul li::marker{color:var(--gold)}
-.flow{list-style:none;counter-reset:step;padding:0 !important;margin:2.2rem 0;
-    max-width:var(--measure);border-top:1px solid var(--line-strong)}
-.flow li{counter-increment:step;display:flex;gap:.95rem;align-items:flex-start;
-    margin:0 !important;padding:.85rem .1rem !important;border-bottom:1px solid var(--line);
-    font-size:.95em;color:var(--ink-soft);line-height:1.55}
-.flow li::before{content:counter(step);flex:0 0 auto;display:grid;place-items:center;
-    width:1.7rem;height:1.7rem;border-radius:50%;background:var(--gold-soft);
-    border:1px solid var(--gold-line);color:var(--gold-deep);font-family:var(--sans);
-    font-size:.78em;font-weight:600;font-variant-numeric:tabular-nums;margin-top:.1rem}
+.flow {
+  list-style: none;
+  counter-reset: step;
+  padding: 0 !important;
+  margin: 2.2rem 0;
+  max-width: var(--measure);
+  border-top: 1px solid var(--line-strong);
+}
+
+.flow li {
+  counter-increment: step;
+  position: relative;
+  display: block;                 /* ← было: display: flex */
+  margin: 0 !important;
+  padding: .95rem .1rem .95rem 2.7rem !important;  /* ← левый отступ под цифру */
+  border-bottom: 1px solid var(--line);
+  font-size: .95em;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.flow li::before {
+  content: counter(step);
+  position: absolute;             /* ← было: flex-элемент */
+  left: .1rem;
+  top: 1.05rem;                   /* выравнивание по первой строке */
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  color: var(--gold-deep);
+  font-family: var(--sans);
+  font-size: .78em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
 table{width:100%;max-width:var(--measure);margin:2rem 0;border:1px solid var(--line-strong);
     border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden;
     font-family:var(--sans);font-size:.86em;line-height:1.55}
@@ -217,23 +248,25 @@ blockquote{margin:2.1rem 0;padding:1rem 1.4rem;border-left:3px solid var(--gold)
     color:var(--ink-soft);font-style:italic;max-width:var(--measure)}
 blockquote p{margin:0}
 
-footer{max-width:760px;margin:clamp(3.5rem,8vw,5.5rem) auto 0;
+footer{max-width:760px;margin: clamp(1.8rem, 3.5vw, 2.6rem) auto 0;text-align:center;
     padding:2.4rem 1.5rem clamp(3rem,7vw,4.5rem);border-top:1px solid var(--line-strong);
-    font-family:var(--sans);font-size:.8em;line-height:1.8;color:var(--ink-faint)}
-footer p{margin:0 0 .75rem;max-width:62ch}
+    font-family:var(--sans);font-size:.8em;line-height:1.8;color:var(--ink-faint)}	
+footer p{margin-left: auto;margin-right: auto;text-align: center;max-width: 62ch; }
 footer p:first-child{color:var(--ink-soft);letter-spacing:.05em;font-weight:600}
 footer .sun-mark{color:var(--gold);margin-right:.3em}
-.footer-block{margin:0 0 1.6rem}
+.footer-block{margin:0 0 1.6rem;text-align: center;}
+
 .footer-block p:last-child{margin-bottom:0}
+
 .footer-copy{margin:1.6rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line);
     font-size:.95em;line-height:1.7}
 .footer-copy .copyright{display:inline-flex;align-items:center;gap:.4em;color:var(--ink-soft);
     font-weight:600;letter-spacing:.04em}
 .footer-copy .copyright::before{content:"©";color:var(--gold);font-weight:400;font-size:1.15em}
 .footer-copy .rights{display:block;margin-top:.35rem;color:var(--ink-faint)}
-.footer-links{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:1.1rem 0 0;padding:0;
-    list-style:none;font-size:.95em}
-.footer-links li{display:inline}
+.footer-links {display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: .4rem 1.5rem;
+	margin: 1.1rem 0 0;padding: 0;list-style: none;font-size: .95em;}	
+.footer-links li { display: block; }
 .footer-links a{color:var(--ink-soft);text-decoration:underline;
     text-decoration-color:var(--gold-line);text-underline-offset:3px;
     transition:color .2s,text-decoration-color .2s}
@@ -489,195 +522,229 @@ header.masthead {
     border-bottom: 1px solid var(--line);
 }
 
-/* Основной контейнер */
-.veche-stairs {
-  display: block;
-  background: linear-gradient(135deg, #0f1117 0%, #1a1d2e 50%, #0f1117 100%);
-  color: #e6edf3;
-  text-decoration: none;
-  padding: 32px 40px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  border-bottom: 1px solid #30363d;
+/* Основной контейнер баннера */
+.vc-banner {
   position: relative;
-  overflow: hidden;
-  transition: border-color 0.3s ease;
+  display: block;
+  margin: clamp(2rem, 4vw, 2.8rem) 0;
+  padding: clamp(1.6rem, 3vw, 2rem) clamp(1.4rem, 3vw, 2rem);
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--gold-soft), transparent 92%);
+  transition: border-color .25s ease;
 }
-
-/* Декоративное свечение */
-.veche-stairs::before {
+.vc-banner::before {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 20%;
-  width: 600px;
-  height: 200px;
-  background: radial-gradient(ellipse, rgba(122, 162, 247, 0.12) 0%, transparent 70%);
-  transform: translateY(-50%);
-  pointer-events: none;
-  transition: opacity 0.4s ease;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 2px;
+}
+.vc-banner:hover {
+  border-color: var(--gold);
+  text-decoration: none;
 }
 
-.veche-stairs:hover {
-  border-bottom-color: #7aa2f7;
-}
-
-.veche-stairs:hover::before {
-  opacity: 0.7;
-}
-
-/* Контейнер контента */
-.veche-stairs__content {
-  position: relative;
-  z-index: 1;
-  max-width: 1000px;
-}
-
-/* Базовый стиль для всех ступеней */
-.veche-stairs__step {
+.vc-banner__eyebrow {
   display: block;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* Ступенька 1 — название экосистемы */
-.veche-stairs__step.step-1 {
-  margin-left: 0;
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 1.4em;
   font-weight: 600;
-  letter-spacing: 2.5px;
+  letter-spacing: .18em;
   text-transform: uppercase;
-  color: #7aa2f7;
-  padding: 4px 14px;
-  border: 1px solid rgba(122, 162, 247, 0.3);
-  border-radius: 999px;
-  background: rgba(122, 162, 247, 0.08);
-  width: fit-content;
-  margin-bottom: 16px;
+  color: var(--gold-deep);
+  margin: 0 0 .85rem;
 }
 
-/* Ступенька 2 — слоган */
-.veche-stairs__step.step-2 {
-  margin-left: 60px;
-  margin-bottom: 14px;
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.3px;
-  background: linear-gradient(90deg, #c0caf5 0%, #7aa2f7 50%, #c0caf5 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine 6s linear infinite;
-}
-
-@keyframes shine {
-  to { background-position: 200% center; }
-}
-
-/* Ступенька 3 — формула */
-.veche-stairs__step.step-3 {
-  margin-left: 120px;
-  margin-bottom: 18px;
-  font-size: 15px;
-  color: #a9b1d6;
-  letter-spacing: 0.3px;
-  font-weight: 500;
-}
-
-.veche-stairs__step.step-3 .sep {
-  display: inline-block;
-  margin: 0 8px;
-  color: #7aa2f7;
+.vc-banner__title {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
   font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.008em;
+  color: var(--ink);
+  margin: 0 0 .5rem;
 }
 
-.veche-stairs__step.step-3 .accent {
-  color: #7aa2f7;
-  font-weight: 700;
+.vc-banner__lead {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3em;
+  color: var(--ink-soft);
+  margin: 0 0 1.1rem;
 }
 
-/* Ступенька 4 — кнопка */
-.veche-stairs__step.step-4 {
-  margin-left: 180px;
+.vc-banner__meta {
+  display: block;
+  font-family: var(--sans);
+  font-size: .9em;
+  letter-spacing: .02em;
+  color: var(--ink-faint);
+  line-height: 1.7;
+  margin: 0 0 1.3rem;
+}
+.vc-banner__meta em {
+  font-style: normal;
+  color: var(--gold-deep);
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.vc-banner__sep {
+  color: var(--gold);
+  margin: 0 .35em;
+}
+
+.vc-banner__cta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: linear-gradient(135deg, #7aa2f7 0%, #5d8bf0 100%);
-  color: #0f1117;
-  padding: 11px 24px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.3px;
-  box-shadow: 0 4px 14px rgba(122, 162, 247, 0.35),
-              inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: all 0.25s ease;
-  white-space: nowrap;
+  gap: .5em;
+  padding: .6rem 1.15rem;
+  font-family: var(--sans);
+  font-size: .74em;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--paper);
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.vc-banner:hover .vc-banner__cta {
+  color: var(--paper);
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+}
+.vc-banner__cta svg {
+  transition: transform .25s ease;
+}
+.vc-banner:hover .vc-banner__cta svg {
+  transform: translateX(3px);
 }
 
-/* Эффекты при наведении */
-.veche-stairs:hover .veche-stairs__step {
-  transform: translateX(4px);
+@media (max-width: 860px) {
+  .vc-banner { padding: 1.4rem 1.25rem; }
+  .vc-banner__meta { font-size: .76em; }
+}
+/* Конец основного контейнера баннера */
+
+/* ========== Баннер «Печать на полях» ========== */
+.vc-open {
+  display: flex;
+  align-items: center;
+  gap: clamp(.85rem, 2vw, 1.15rem);
+  margin: clamp(2rem, 3.5vw, 2.6rem) 0 0;
+  padding: clamp(1rem, 2vw, 1.3rem) clamp(.9rem, 2vw, 1.4rem);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color .25s ease, border-color .3s ease;
+  /* Закрывающая печать — последний раздел */
+.vc-open--closing {
+  margin-top: clamp(2.5rem, 4.5vw, 3.2rem);
+}
+.vc-open--closing .vc-open__seal {
+  width: clamp(44px, 5.5vw, 52px);
+  height: clamp(44px, 5.5vw, 52px);
+}
+.vc-open--closing .vc-open__text {
+  font-size: clamp(1.05rem, 1.65vw, 1.22em);
+}
+.vc-open--closing .vc-open__meta {
+  letter-spacing: .1em;
 }
 
-.veche-stairs:hover .veche-stairs__step.step-4 {
-  transform: translateX(8px);
-  box-shadow: 0 6px 20px rgba(122, 162, 247, 0.5),
-              inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  background: linear-gradient(135deg, #89b4fa 0%, #6d9bf5 100%);
+}
+.vc-open:hover,
+.vc-open:focus-visible {
+  background: var(--row-tint);
+  border-top-color: var(--gold-line);
+  border-bottom-color: var(--gold-line);
+  text-decoration: none;
 }
 
-.veche-stairs__step.step-4 svg {
-  transition: transform 0.25s ease;
+/* Печать */
+.vc-open__seal {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 5vw, 46px);
+  height: clamp(38px, 5vw, 46px);
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  transition: border-color .3s ease, color .3s ease, transform .5s cubic-bezier(.22,.61,.36,1);
+}
+.vc-open__seal svg {
+  width: 55%;
+  height: 55%;
+  display: block;
+}
+.vc-open:hover .vc-open__seal {
+  border-color: var(--gold);
+  color: var(--gold-deep);
+  transform: rotate(-10deg);
 }
 
-.veche-stairs:hover .veche-stairs__step.step-4 svg {
-  transform: translateX(4px);
+/* Текст */
+.vc-open__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.vc-open__text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1.55vw, 2em);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.vc-open__meta {
+  font-family: var(--sans);
+  font-size: 1em;
+  letter-spacing: .12em;
+  text-transform: lowercase;
+  color: var(--ink-faint);
+  line-height: 1.5;
+  transition: color .25s ease;
+}
+.vc-open:hover .vc-open__meta {
+  color: var(--gold-deep);
 }
 
-/* Адаптивность — планшеты */
-@media (max-width: 900px) {
-  .veche-stairs {
-    padding: 28px 32px;
-  }
-  
-  .veche-stairs__step.step-2 {
-    margin-left: 40px;
-    font-size: 22px;
-  }
-  
-  .veche-stairs__step.step-3 {
-    margin-left: 80px;
-  }
-  
-  .veche-stairs__step.step-4 {
-    margin-left: 120px;
-  }
+/* Стрелка */
+.vc-open__arrow {
+  flex: 0 0 auto;
+  font-family: var(--serif);
+  font-size: 1.35em;
+  line-height: 1;
+  color: var(--gold);
+  transition: transform .3s ease, color .25s ease;
+}
+.vc-open:hover .vc-open__arrow {
+  transform: translateX(5px);
+  color: var(--gold-deep);
 }
 
-/* Адаптивность — мобильные */
-@media (max-width: 600px) {
-  .veche-stairs {
-    padding: 24px 20px;
-  }
-  
-  .veche-stairs__step.step-2 {
-    margin-left: 20px;
-    font-size: 20px;
-  }
-  
-  .veche-stairs__step.step-3 {
-    margin-left: 40px;
-    font-size: 14px;
-  }
-  
-  .veche-stairs__step.step-4 {
-    margin-left: 60px;
-    font-size: 13px;
-    padding: 10px 18px;
-  }
+@media (max-width: 460px) {
+  .vc-open { gap: .7rem; }
+  .vc-open__meta { font-size: .66em; letter-spacing: .08em; }
+  .vc-open__arrow { font-size: 1.1em; }
 }
-/* Конец контейнера баннера */	
+/* ========== Конец баннера «Печать на полях» ========== */
+
 </style>
 
 <script>
@@ -698,15 +765,15 @@ header.masthead {
         <path d="M21.5 3.2 2.9 10.4c-.7.3-.7 1.2 0 1.4l4.4 1.4 1.7 5.1c.2.6 1 .7 1.4.2l2.4-2.5 4.4 3.2c.5.4 1.3.1 1.4-.6l3-14.1c.1-.7-.5-1.2-1.1-1z"/>
         <path d="m7.3 13.2 10.4-6.8-8.3 8.1"/>
     </symbol>
-<!-- Добавьте этот блок внутрь вашего общего SVG-спрайта, рядом с другими иконками -->
-	<symbol id="i-max" viewBox="0 0 720 720" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <!-- Удалите атрибуты width и height из оригинала, оставьте только viewBox и path -->
-    <!-- Пример того, как это должно выглядеть (замените path на ваш реальный): -->
-   	    <path d="M120 600 V150 L360 450 L600 150 V600 H480 V350 L360 500 L240 350 V600 Z" />
-	</symbol>
     <symbol id="i-ok" viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="3.6"/><path d="M5.8 20.4a6.6 6.6 0 0 1 12.4 0"/>
     </symbol>
+	<!-- Добавьте этот блок внутрь вашего общего SVG-спрайта, рядом с другими иконками -->
+<symbol id="i-max" viewBox="0 0 720 720" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <!-- Удалите атрибуты width и height из оригинала, оставьте только viewBox и path -->
+    <!-- Пример того, как это должно выглядеть (замените path на ваш реальный): -->
+    <path d="M120 600 V150 L360 450 L600 150 V600 H480 V350 L360 500 L240 350 V600 Z" />
+</symbol>
     <symbol id="i-vk" viewBox="0 0 24 24">
         <path d="M4.2 8.6h2.4c.4 0 .6.2.7.5.5 1.9 1.5 3.6 2.6 4.4.3.2.5.1.5-.3V9.1c0-.3-.2-.5-.5-.5H8.6"/>
         <path d="M8.6 8.6v6.6c0 .3.2.5.5.5h1.6"/><path d="M12.6 8.6v7.1"/>
@@ -739,7 +806,7 @@ header.masthead {
 </button>
 
 <header class="masthead">
-<img src="veche-logo.png" alt="VecheCodex Token" class="footer-logo">
+<img src="imgs/veche-logo.png" alt="VecheCodex Token" class="footer-logo">
   <h1>
     <span class="brand">VECHECODEX</span>
     <span class="subtitle-brand">ЦИФРОВОЕ НАРОДОВЛАСТИЕ</span>
@@ -752,7 +819,7 @@ header.masthead {
 <div class="vc-slider" id="vcSlider">
     <div class="vc-slider-track" id="vcSliderTrack">
         <div class="vc-slide">
-            <img src="slide1.jpg" alt="Три демона" width="800" height="450">
+            <img src="imgs/slide1.jpg" alt="Три демона" width="800" height="450">
             <div class="vc-slide-overlay"></div>
             <div class="vc-slide-content">
                 <div class="vc-slide-title">Три Демона</div>
@@ -760,7 +827,7 @@ header.masthead {
             </div>
         </div>
         <div class="vc-slide">
-            <img src="slide2.jpg" alt="Вход" width="800" height="450">
+            <img src="imgs/slide2.jpg" alt="Вход" width="800" height="450">
             <div class="vc-slide-overlay"></div>
             <div class="vc-slide-content">
                 <div class="vc-slide-title">Уникальная Анонимная Личность</div>
@@ -768,7 +835,7 @@ header.masthead {
             </div>
         </div>
         <div class="vc-slide">
-            <img src="slide3.jpg" alt="Гильдии" width="800" height="450">
+            <img src="imgs/slide3.jpg" alt="Гильдии" width="800" height="450">
             <div class="vc-slide-overlay"></div>
             <div class="vc-slide-content">
                 <div class="vc-slide-title">Гильдии</div>
@@ -776,7 +843,7 @@ header.masthead {
             </div>
         </div>
         <div class="vc-slide">
-            <img src="slide4.jpg" alt="Голосование" width="800" height="450">
+            <img src="imgs/slide4.jpg" alt="Голосование" width="800" height="450">
             <div class="vc-slide-overlay"></div>
             <div class="vc-slide-content">
                 <div class="vc-slide-title">Голосование</div>
@@ -784,7 +851,7 @@ header.masthead {
             </div>
         </div>
         <div class="vc-slide">
-            <img src="slide5.jpg" alt="Codex" width="800" height="450">
+            <img src="imgs/slide5.jpg" alt="Codex" width="800" height="450">
             <div class="vc-slide-overlay"></div>
             <div class="vc-slide-content">
                 <div class="vc-slide-title">Codex На Блокчейн</div>
@@ -792,7 +859,7 @@ header.masthead {
             </div>
         </div>
         <div class="vc-slide">
-            <img src="slide6.jpg" alt="Власть народа" width="800" height="450">
+            <img src="imgs/slide6.jpg" alt="Власть народа" width="800" height="450">
             <div class="vc-slide-overlay"></div>
             <div class="vc-slide-content">
                 <div class="vc-slide-title">Власть Народа</div>
@@ -880,25 +947,24 @@ header.masthead {
 				<p>Мы не согласны. И мы предлагаем конструкцию, в которой можно не соглашаться — легально, открыто, навсегда.</p>
 			</section>
 
-<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="veche-stairs" target="_blank" rel="noopener noreferrer">
-  <div class="veche-stairs__content">
-    <span class="veche-stairs__step step-1">Экосистема VecheCodex.DAO.ETH</span>
-    <h2 class="veche-stairs__step step-2">Бескровная революция сознания</h2>
-    <p class="veche-stairs__step step-3">
-      Один участник <span class="sep">·</span> 
-      Один токен <span class="accent">Veche</span> <span class="sep">·</span> 
-      Один голос управления
-    </p>
-    <span class="veche-stairs__step step-4">
-      Перейти в репозиторий DAO
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-        <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
-    </span>
-  </div>
-</a>
-			
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-banner" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-banner__eyebrow">ЭКОСИСТЕМА VECHECODEX.DAO.ETH</span>
+			  <span class="vc-banner__title">БЕСКРОВНАЯ РЕВОЛЯЦИЯ СОЗНАНИЯ</span>
+			  <span class="vc-banner__lead">ПЛАТФОРМА НАРОДНОГО САМОУПРАВЛЕНИЯ</span>
+			  <span class="vc-banner__meta">
+				ОДИН УЧАСТНИК <span class="vc-banner__sep">·</span>
+				ОДНА ПЕЧАТЬ <span class="vc-banner__sep">·</span>
+				ОДИН ТОКЕН <em>VECHE</em> <span class="vc-banner__sep">·</span>
+				ОДИН ГОЛОС
+			  </span>
+			  <span class="vc-banner__cta">
+				ПЕРЕЙТИ В РЕПОЗИТОРИЙ VECHECODEX.DAO.ETH
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				  <line x1="5" y1="12" x2="19" y2="12"></line>
+				  <polyline points="12 5 19 12 12 19"></polyline>
+				</svg>
+			  </span>
+			</a>
             <section id="hist" class="reveal">
                 <h2>01. Знакомая история</h2>
 
@@ -1000,6 +1066,20 @@ header.masthead {
 				<p>А как доказать, что вы — человек, и только один раз, — об этом отдельный разговор, в разделе 08. Он ниже, потому что сначала надо понять, зачем вам печать, и только потом — как её получить.</p>
 			</section>
 
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-open" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-open__seal" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+				  <circle cx="12" cy="12" r="9.5"/>
+				  <path d="M8.5 9 L12 15.5 L15.5 9"/>
+				</svg>
+			  </span>
+			  <span class="vc-open__body">
+				<span class="vc-open__text">Код открыт. Проверьте сами.</span>
+				<span class="vc-open__meta">vechecodex.dao.eth · Репозиторий на GitHub</span>
+			  </span>
+			  <span class="vc-open__arrow" aria-hidden="true">→</span>
+			</a>
+
             <section id="dao" class="reveal">
                 <h2>05. Почему именно DAO (ДАО)</h2>
                 <p>DAO (ДАО — Децентрализованная Автономная Организация) — это организация без директора. Представьте кооператив, где устав — это программа, а собрание — голосование в приложении. Нет начальника, который может решить за вас. Нет секретаря, который может «потерять» протокол. Нет бухгалтера, который может переписать цифры.</p>
@@ -1025,6 +1105,20 @@ header.masthead {
                 <p>И ещё одно: ваш голос нельзя продать внутри системы и нельзя подарить. Он привязан к вам намертво, как родинка. Интерфейса «продать голос» в протоколе нет — и встроить его в протокол невозможно. Но мы не будем делать вид, что на этом история заканчивается: договориться вне системы можно, и об этом честно — в разделе 13.</p>
                 <p>И ещё одно, о чём нельзя молчать. Правило записывается автоматически — но кто-то этот код пишет. У кода есть авторы, у авторов — интересы, у интересов — тёмные стороны. Власть разработчика — реальна, и её нужно ограничивать так же жёстко, как любую другую. Три механизма для этого — аудит, форк и пауза — разобраны в разделе 13.</p>
             </section>
+
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-open" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-open__seal" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+				  <circle cx="12" cy="12" r="9.5"/>
+				  <path d="M8.5 9 L12 15.5 L15.5 9"/>
+				</svg>
+			  </span>
+			  <span class="vc-open__body">
+				<span class="vc-open__text">Правила — в коде. Код — в репозитории.</span>
+				<span class="vc-open__meta">vechecodex.dao.eth · Репозиторий на GitHub</span>
+			  </span>
+			  <span class="vc-open__arrow" aria-hidden="true">→</span>
+			</a>
 
             <section id="vino" class="reveal">
                 <h2>06. Старое вино не наливают в новые меха</h2>
@@ -1091,29 +1185,29 @@ header.masthead {
                 <p>Мы не создаём государство и не претендуем на его функции. Протокол не собирает налоги, не издаёт законы, обязательные для тех, кто в нём не участвует, и не имеет монополии на принуждение. Всё, чем он является юридически, — это инструмент коллективного принятия решений для добровольного объединения людей.</p>
                 <p>Правовые формы, в которых такое объединение существует: кооператив, некоммерческая организация, товарищество собственников, ассоциация. Криптографический реестр — это способ вести протокол собрания, не более. Во многих странах закон прямо требует, чтобы протокол собрания был подписан и хранился; мы храним его в форме, которую нельзя подделать. Это не подрыв права — это его исполнение более надёжным способом.</p>
 
-<h2>Три уровня решений</h2>
-<table>
-  <thead>
-    <tr><th>Уровень</th><th>Обязательность</th><th>Что это значит</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Внутренние решения объединения</td>
-      <td>Юридически обязывают</td>
-      <td>Устав, взносы, распределение общей казны — как в любом кооперативе</td>
-    </tr>
-    <tr>
-      <td>Рекомендательные решения</td>
-      <td>Не обязывают</td>
-      <td>Обращение к власти, публичная позиция сообщества, экспертиза. Подробнее о механизме превращения записи в документ — в разделе 10</td>
-    </tr>
-    <tr class="summary">
-      <td>Государственные выборы</td>
-      <td>Не заменяет</td>
-      <td>Только после признания протокола государством — отдельным законом</td>
-    </tr>
-  </tbody>
-</table>                
+				<h2>Три уровня решений</h2>
+				<table>
+				  <thead>
+					<tr><th>Уровень</th><th>Обязательность</th><th>Что это значит</th></tr>
+				  </thead>
+				  <tbody>
+					<tr>
+					  <td>Внутренние решения объединения</td>
+					  <td>Юридически обязывают</td>
+					  <td>Устав, взносы, распределение общей казны — как в любом кооперативе</td>
+					</tr>
+					<tr>
+					  <td>Рекомендательные решения</td>
+					  <td>Не обязывают</td>
+					  <td>Обращение к власти, публичная позиция сообщества, экспертиза. Подробнее о механизме превращения записи в документ — в разделе 10</td>
+					</tr>
+					<tr class="summary">
+					  <td>Государственные выборы</td>
+					  <td>Не заменяет</td>
+					  <td>Только после признания протокола государством — отдельным законом</td>
+					</tr>
+				  </tbody>
+				</table>                
 				
                 <p>Мы не утверждаем, что эта система заменяет государственные выборы. В большинстве стран юридически значимое электронное голосование требует сертифицированной системы и решения избирательной комиссии. В Германии, например, Конституционный суд в 2009 году прямо потребовал, чтобы гражданин мог проверить и понять, как учтён его голос, — иначе машины для голосования неконституционны. Наш протокол этому требованию соответствует по существу: проверить может любой. Но соответствие по существу не равно признанию по закону. Признание — вопрос политической воли, а не техники.</p>
 
@@ -1130,6 +1224,20 @@ header.masthead {
                 <p>В странах, где независимая политическая самоорганизация ограничена законом, сам факт существования такого протокола может быть сочтён нарушением. Технического ответа на это нет: если участие в голосовании уголовно наказуемо, криптография не защитит участника — она защитит только результат. Мы говорим это прямо, потому что обратное было бы обманом.</p>
                 <p>Что можно сделать: начинать там, где это законно, и с вопросов, которые никого не пугают — благоустройство, тарифы, распределение бюджета объединения. Пилот в одном муниципалитете стоит дешевле, чем спор о суверенитете, и проверяет конструкцию на прочность лучше.</p>
             </section>
+
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-open" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-open__seal" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+				  <circle cx="12" cy="12" r="9.5"/>
+				  <path d="M8.5 9 L12 15.5 L15.5 9"/>
+				</svg>
+			  </span>
+			  <span class="vc-open__body">
+				<span class="vc-open__text">Юридическая проверка — в открытом доступе.</span>
+				<span class="vc-open__meta">vechecodex.dao.eth · Репозиторий на GitHub</span>
+			  </span>
+			  <span class="vc-open__arrow" aria-hidden="true">→</span>
+			</a>
 
 			<section id="dokument" class="reveal">
             <h2>10. Документ, который нельзя выбросить</h2>
@@ -1215,29 +1323,29 @@ header.masthead {
                 <p>Токен — это ваш входной билет. Не валюта, не акция, не инвестиция. Взнос — сумма, эквивалентная десяти-двенадцати долларам, но вносится она сразу в эфириуме (ETH), в криптовалюте сети Ethereum, на которой работает книга. Доллары здесь — только единица счёта, чтобы был понятен порядок величин. Внутри системы долларов нет: ни счёта, ни баланса, ни обмена «токен → доллары».</p>
                 <p>Почему эфириум, а не что-то другое? Потому что за каждую операцию в книге сеть берёт плату за вычисление — газ, — и принимает её только в эфириуме. Долларами газ не оплатить. Поэтому на вашем кошельке лежит только эфириум, и нужен он ровно для двух вещей: оплатить газ и покрыть штраф.</p>
 
-<h2>Состав взноса</h2>
-<table>
-  <thead>
-    <tr><th>Часть</th><th>Эквивалент</th><th>На что идёт</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Фонд</td>
-      <td class="v">$1</td>
-      <td>Код, независимый аудит, юридическая проверка. Не возвращается.</td>
-    </tr>
-    <tr>
-      <td>Газ</td>
-      <td class="v">$4</td>
-      <td>Плата сети за операции. Лежит на вашем кошельке.</td>
-    </tr>
-    <tr>
-      <td>Казна</td>
-      <td class="v">$5</td>
-      <td>Штрафной резерв. Возвращается при выходе.</td>
-    </tr>
-  </tbody>
-</table>
+				<h2>Состав взноса</h2>
+				<table>
+				  <thead>
+					<tr><th>Часть</th><th>Эквивалент</th><th>На что идёт</th></tr>
+				  </thead>
+				  <tbody>
+					<tr>
+					  <td>Фонд</td>
+					  <td class="v">$1</td>
+					  <td>Код, независимый аудит, юридическая проверка. Не возвращается.</td>
+					</tr>
+					<tr>
+					  <td>Газ</td>
+					  <td class="v">$4</td>
+					  <td>Плата сети за операции. Лежит на вашем кошельке.</td>
+					</tr>
+					<tr>
+					  <td>Казна</td>
+					  <td class="v">$5</td>
+					  <td>Штрафной резерв. Возвращается при выходе.</td>
+					</tr>
+				  </tbody>
+				</table>
                 <p>Каждая из трёх частей видна в книге: вы всегда можете проверить, сколько у вас газа, сколько в казне, сколько ушло в фонд.</p>
 				
 				<h3>Откуда деньги на аудит и поддержку проекта?</h3>
@@ -1269,6 +1377,20 @@ header.masthead {
                 <p>Общая казна — это не «деньги организации», а деньги участников, лежащие на общем счету и числящиеся за каждым. Распоряжаться ею можно только голосованием, только по опубликованной смете и только в тех пределах, которые записаны в правилах. Никакой «совет директоров» не может снять оттуда ни цента. Это не обещание честности — это отсутствие кнопки.</p>
             </section>
 
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-open" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-open__seal" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+				  <circle cx="12" cy="12" r="9.5"/>
+				  <path d="M8.5 9 L12 15.5 L15.5 9"/>
+				</svg>
+			  </span>
+			  <span class="vc-open__body">
+				<span class="vc-open__text">Каждая транзакция казны видна в книге.</span>
+				<span class="vc-open__meta">vechecodex.dao.eth · Репозиторий на GitHub</span>
+			  </span>
+			  <span class="vc-open__arrow" aria-hidden="true">→</span>
+			</a>
+
             <section id="pravila" class="reveal">
                 <h2>12. Правила, которые мы не прячем</h2>
 
@@ -1279,34 +1401,34 @@ header.masthead {
                 <p>Первое: чтобы решение было принято, должно проголосовать не меньше 81% активных участников. На местных выборах явка часто 20–30%, и эти 30% решают за всех. Мы так не делаем. Не пришли — решение не принято. Не «перенесли тихо». Не принято.</p>
                 <p>Второе: из тех, кто пришёл, «за» должно быть 81%. В пересчёте на всех активных участников это 65,61% — чуть меньше двух третей. Для сравнения: в большинстве конституций поправки требуют двух третей, то есть 66,67%. Наш порог почти в точности совпадает с конституционным — то есть каждое решение здесь принимается с той же строгостью, с какой меняют основной закон. Это не случайность. Это выбор.</p>
                 <p>Обратная сторона: достаточно 19% активных печатей плюс одна не прийти — и любое решение замораживается, что бы ни думали остальные. Ровно 19% ещё не блокируют: при них кворум 81% набирается впритык. Блокирует 19% + одна печать. Это не баг, это плата за то, что решение нельзя протащить малой явкой. Мы понимаем, что это делает систему медленной. Это сознательный выбор в пользу медленности.</p>
-<h2>Пороги голосования</h2>
-<table>
-  <thead>
-    <tr><th>Что</th><th>Значение</th><th>Смысл</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Кворум</td>
-      <td class="v">81% активных печатей</td>
-      <td>Меньше — голосование не состоялось</td>
-    </tr>
-    <tr>
-      <td>Порог принятия</td>
-      <td class="v">65,61% активных печатей «за»</td>
-      <td>= 81% × 81%, абсолютная величина</td>
-    </tr>
-    <tr>
-      <td>Блокирующая неявка</td>
-      <td class="v">19% + 1 печать</td>
-      <td>Достаточно, чтобы заморозить любое решение</td>
-    </tr>
-    <tr>
-      <td>Петиция</td>
-      <td class="v">10% активных печатей</td>
-      <td>Выносит вопрос на общее голосование вопреки гильдии</td>
-    </tr>
-  </tbody>
-</table>
+				<h2>Пороги голосования</h2>
+				<table>
+				  <thead>
+					<tr><th>Что</th><th>Значение</th><th>Смысл</th></tr>
+				  </thead>
+				  <tbody>
+					<tr>
+					  <td>Кворум</td>
+					  <td class="v">81% активных печатей</td>
+					  <td>Меньше — голосование не состоялось</td>
+					</tr>
+					<tr>
+					  <td>Порог принятия</td>
+					  <td class="v">65,61% активных печатей «за»</td>
+					  <td>= 81% × 81%, абсолютная величина</td>
+					</tr>
+					<tr>
+					  <td>Блокирующая неявка</td>
+					  <td class="v">19% + 1 печать</td>
+					  <td>Достаточно, чтобы заморозить любое решение</td>
+					</tr>
+					<tr>
+					  <td>Петиция</td>
+					  <td class="v">10% активных печатей</td>
+					  <td>Выносит вопрос на общее голосование вопреки гильдии</td>
+					</tr>
+				  </tbody>
+				</table>
 				
 				<h3>«Вам скажут: 81% недостижим»</h3>
 				<p>Это первое возражение, которое вы услышите. И оно — из старой логики, где десятилетиями выращивали выученную беспомощность: «от нас всё равно ничего не зависит». В системе, где голос обесценен, явка в 30% считается нормой — потому что люди рационально экономят силы. Зачем тратить час, если результат не изменится?</p>
@@ -1327,6 +1449,20 @@ header.masthead {
                 <h3>С какого масштаба это вообще имеет смысл</h3>
                 <p>Честный ответ: при сотне участников любая система голосования — это междусобойчик, и никакая криптография этого не исправит. Минимальный порог, при котором решение можно считать народным, — десять тысяч активных печатей. Ниже — это эксперимент, а не власть (см. выше, в этом же разделе). Мы называем это число, чтобы никто потом не сказал, что его не предупреждали.</p>
             </section>
+
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-open" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-open__seal" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+				  <circle cx="12" cy="12" r="9.5"/>
+				  <path d="M8.5 9 L12 15.5 L15.5 9"/>
+				</svg>
+			  </span>
+			  <span class="vc-open__body">
+				<span class="vc-open__text">81%/81% — не лозунг, а строка в коде.</span>
+				<span class="vc-open__meta">vechecodex.dao.eth · Репозиторий на GitHub</span>
+			  </span>
+			  <span class="vc-open__arrow" aria-hidden="true">→</span>
+			</a>
 
             <section id="neob" class="reveal">
                 <h2>13. Чего мы не обещаем</h2>
@@ -1373,6 +1509,20 @@ header.masthead {
                 <p>Мы предлагаем протокол. У протокола есть баги, у людей — усталость, у правил — свои ограничения. Мы называем их вслух, потому что молчание о них — это ложь. И потому что единственный способ строить что-то долговечное — это говорить о нём честно, начиная с того, чего в нём нет.</p>
             </section>
 
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-open" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-open__seal" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+				  <circle cx="12" cy="12" r="9.5"/>
+				  <path d="M8.5 9 L12 15.5 L15.5 9"/>
+				</svg>
+			  </span>
+			  <span class="vc-open__body">
+				<span class="vc-open__text">Чего мы не обещаем — тоже в коде.</span>
+				<span class="vc-open__meta">vechecodex.dao.eth · Репозиторий на GitHub</span>
+			  </span>
+			  <span class="vc-open__arrow" aria-hidden="true">→</span>
+			</a>
+
             <section id="dorozhnaya" class="reveal">
                 <h2>14. Дорожная карта</h2>
                 <p>Раздел «Что с этим делать» — про человека. Этот раздел — про проект. Без него всё выше — мысленный эксперимент, и мы не будем это скрывать.</p>
@@ -1389,6 +1539,20 @@ header.masthead {
                 <p>Это слабое место, и мы его называем. Инициаторы на старте не публикуют имён — и это плохо: проект, который просит проверять, а не верить, сам должен быть проверяем. Компенсация такая: до начала сбора взносов регистрируется юридическое лицо (раздел 09), публикуются его реквизиты и отчётность; публикуются ключи, которыми подписываются релизы кода; заказ на аудит оформляется на это лицо, а не на «команду». Имена могут остаться закрытыми, ответственность — нет.</p>
                 <p>Если через год после Фазы 0 ни один из этих пунктов не выполнен — считайте, что проекта нет. Это тоже критерий, и он проверяемый.</p>
             </section>
+
+			<a href="https://github.com/alekseykostikov66/vechecodex-dao-eth" class="vc-open" target="_blank" rel="noopener noreferrer">
+			  <span class="vc-open__seal" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+				  <circle cx="12" cy="12" r="9.5"/>
+				  <path d="M8.5 9 L12 15.5 L15.5 9"/>
+				</svg>
+			  </span>
+			  <span class="vc-open__body">
+				<span class="vc-open__text">Дорожная карта — в репозитории.</span>
+				<span class="vc-open__meta">vechecodex.dao.eth · Репозиторий на GitHub</span>
+			  </span>
+			  <span class="vc-open__arrow" aria-hidden="true">→</span>
+			</a>
 
             <section id="delat" class="reveal">
                 <h2>15. Что с этим делать</h2>
@@ -1430,7 +1594,7 @@ header.masthead {
                 <p>Не «когда-нибудь», не «когда будет время». Сегодня, за десять минут.</p>
 
                 <ol class="flow">
-                    <li>Открыть <a href="https://t.me/narodnoe_samoderjavie" target="_blank" rel="noopener noreferrer">канал в Telegram</a> и подписаться.</li>
+                    <li>Открыть <a href="https://t.me/vechecodex" target="_blank" rel="noopener noreferrer">канал в Telegram</a> и подписаться.</li>
                     <li>Написать там одно замечание — любое, первое, что пришло в голову при чтении.</li>
                     <li>Переслать этот текст одному человеку, который умеет спорить, а не соглашаться.</li>
                     <li>Вернуться через неделю и посмотреть, что изменилось. Если не изменилось ничего — спросить почему.</li>
@@ -1438,38 +1602,32 @@ header.masthead {
 
                 <blockquote>
                     <p>Если вы дошли до этой строки — вы уже не зритель. Дальше выбор простой: закрыть страницу или написать одно замечание. Второе занимает двадцать минут. Первое — оставляет всё как есть.</p>
-                </blockquote>
-            </section>
+                </blockquote>				
 
+				<a href="https://t.me/vechecodex" class="vc-open vc-open--closing" target="_blank" rel="noopener noreferrer">
+				  <span class="vc-open__seal" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+					  <line x1="22" y1="2" x2="11" y2="13"/>
+					  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+					</svg>
+				  </span>
+				  <span class="vc-open__body">
+					<span class="vc-open__text">Нашли три места? Напишите о них.</span>
+					<span class="vc-open__meta">@vechecodex · Обсуждение, споры, поправки</span>
+				  </span>
+				  <span class="vc-open__arrow" aria-hidden="true">→</span>
+				</a>
+
+            </section>
         </article>
     </main>
-
-    <aside class="rail rail-right">
-        <p class="rail-title">Мы в сети</p>
-        <ul class="social-rail">
-            <li><a href="https://t.me/vechecodex" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-tg"/></svg><span class="net">Telegram</span></span><span class="handle">@vechecodex</span></a></li>
-            
-            <!-- ССЫЛКА НА MAX ДОБАВЛЕНА ЗДЕСЬ -->
-            <li><a href="https://max.ru/join/kxXlOd5jgE78oWqadzZiS5ipriDld8ocqLP51OeBX5g" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-max"/></svg><span class="net">MAX</span></span><span class="handle">Присоединиться</span></a></li>
-
-            <li><a href="https://ok.ru/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-ok"/></svg><span class="net">Одноклассники</span></span><span class="handle">abkostikov</span></a></li>
-            <li><a href="https://vk.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-vk"/></svg><span class="net">ВКонтакте</span></span><span class="handle">abkostikov</span></a></li>
-            <li><a href="https://www.instagram.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-ig"/></svg><span class="net">Инстаграм</span></span><span class="handle">abkostikov</span></a></li>
-            <li><a href="https://x.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-x"/></svg><span class="net">Твиттер</span></span><span class="handle">abkostikov</span></a></li>
-            <li><a href="https://www.facebook.com/abkostikov" target="_blank" rel="noopener noreferrer"><span class="net-row"><svg class="net-icon" aria-hidden="true"><use href="#i-fb"/></svg><span class="net">Фейсбук</span></span><span class="handle">abkostikov</span></a></li>
-        </ul>
-        <p class="rail-note">Пишите прямо — отвечаем.</p>
-    </aside>
 </div>
 
 <footer>
     <p><span class="sun-mark">☀</span> VecheCodex · Цифровое Народовластие · Манифест</p>
     <ul class="social-footer">
         <li><a href="https://t.me/vechecodex" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a></li>
-        
-        <!-- ССЫЛКА НА MAX ДОБАВЛЕНА ЗДЕСЬ -->
         <li><a href="https://max.ru/join/kxXlOd5jgE78oWqadzZiS5ipriDld8ocqLP51OeBX5g" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-max"/></svg>MAX</a></li>
-        
         <li><a href="https://ok.ru/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-ok"/></svg>ОК</a></li>
         <li><a href="https://vk.com/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-vk"/></svg>ВК</a></li>
         <li><a href="https://www.instagram.com/abkostikov" target="_blank" rel="noopener noreferrer"><svg class="foot-icon" aria-hidden="true"><use href="#i-ig"/></svg>Инстаграм</a></li>
@@ -1483,19 +1641,28 @@ header.masthead {
         <p>Текст манифеста распространяется свободно, но без искажений: цитировать можно и нужно, изменять — нельзя. Любая ссылка на положения документа должна быть точной.</p>
         <p>Проект находится в стадии проектирования. Названия, числа, пороги голосования и экономические параметры, приведённые здесь, являются предметом обсуждения и могут быть изменены в итоговой редакции. Автор не является организатором голосования, не призывает к действиям, нарушающим действующее законодательство, и не даёт юридических, инвестиционных или финансовых консультаций.</p>
     </div>
+	<ul class="footer-links">
+		<li><a href="#my">Пролог · Кто такие «МЫ»</a></li>
+		<li><a href="#hist">Знакомая история</a></li>
+		<li><a href="#why">Почему так происходит</a></li>
+		<li><a href="#slovo">Два слова, на которых стоит конструкция</a></li>
+		<li><a href="#predlog">Что мы предлагаем</a></li>
+		<li><a href="#dao">Почему именно DAO (ДАО)</a></li>
+		<li><a href="#vino">Старое вино не наливают в новые меха</a></li>
+		<li><a href="#praktika">Как это выглядит на практике</a></li>
+		<li><a href="#passport">Как доказать, что вы — человек</a></li>
+		<li><a href="#pravovaya">Правовая рамка</a></li>
+		<li><a href="#dokument">Документ, который нельзя выбросить</a></li>
+		<li><a href="#platit">Кто платит</a></li>
+		<li><a href="#pravila">Правила, которые мы не прячем</a></li>
+		<li><a href="#neob">Чего мы не обещаем</a></li>
+		<li><a href="#dorozhnaya">Дорожная карта</a></li>
+		<li><a href="#delat">Что с этим делать</a></li>
+	</ul>
     <div class="footer-copy">
         <span class="copyright">2026 · VecheCodex: Цифровое Народовластие</span>
         <span class="rights">Все права на манифест защищены. Воспроизведение в полном объёме допускается <br>только со ссылкой на первоисточник и без искажения смысла.</span>
     </div>
-
-    <ul class="footer-links">
-        <li><a href="#my">Начало</a></li>
-        <li><a href="#neob">Чего мы не обещаем</a></li>
-        <li><a href="#pravovaya">Правовая рамка</a></li>
-        <li><a href="#dokument">Документ, который нельзя выбросить</a></li>
-		<li><a href="#dorozhnaya">Дорожная карта</a></li>
-        <li><a href="#delat">Что с этим делать</a></li>
-    </ul>
 </footer>
 
 <script>
